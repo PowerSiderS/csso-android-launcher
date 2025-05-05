@@ -16,28 +16,30 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Environment;
 import android.text.method.LinkMovementMethod;
-import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.DynamicColors;
+import androidx.activity.ComponentActivity;
 import androidx.annotation.NonNull;
 
 import me.dmk95.csso.R;
 import me.sanyasho.util.SharedUtil;
 import su.xash.fwgslib.CertCheck;
 
-public class LauncherActivity extends Activity
+public class LauncherActivity extends ComponentActivity
 {
 	public static String TAG = "LauncherActivity";
 
 	public static String MOD_NAME = "csso";
 	public static String PKG_NAME;
 
-	static EditText cmdArgs = null, GamePath = null;
+	static TextInputEditText cmdArgs = null, GamePath = null;
 	public SharedPreferences mPref;
 
 	final static int REQUEST_PERMISSIONS = 42;
@@ -86,8 +88,8 @@ public class LauncherActivity extends Activity
 		PKG_NAME = getApplication().getPackageName();
 		requestWindowFeature( Window.FEATURE_NO_TITLE );
 
-		super.setTheme( 0x01030224 );
-
+//		super.setTheme( 0x01030224 );
+		DynamicColors.applyToActivitiesIfAvailable(this.getApplication());
 		/*if( CertCheck.dumbAntiMoronCheck( this ) )
 		{
 			Toast.makeText( this, "Buckle the fuck up little doggy", Toast.LENGTH_LONG ).show();
@@ -103,7 +105,7 @@ public class LauncherActivity extends Activity
 		cmdArgs = findViewById( R.id.edit_cmdline );
 		GamePath = findViewById( R.id.edit_gamepath );
 
-		Button button = findViewById( R.id.button_launch );
+		MaterialButton button = findViewById( R.id.button_launch );
 		button.setOnClickListener( LauncherActivity.this::startSource );
 
 		if( CertCheck.IsDebugBuild() )

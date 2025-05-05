@@ -2,4 +2,21 @@
 <resources>
 	<color name="hl_color">#F79A10</color>
 	<color name="spin_color">#3F3F3F</color>
+	<!-- Light theme colors -->
+	<color name="primary">#6750A4</color>
+	<color name="primary_container">#EADDFF</color>
+	<color name="on_primary">#FFFFFF</color>
+	<color name="secondary">#625B71</color>
+	<color name="secondary_container">#E8DEF8</color>
+	<color name="on_secondary">#FFFFFF</color>
+	<color name="tertiary">#7D5260</color>
+	<color name="tertiary_container">#FFD8E4</color>
+	<color name="on_tertiary">#FFFFFF</color>
+	<color name="error">#B3261E</color>
+	<color name="error_container">#F9DEDC</color>
+	<color name="on_error">#FFFFFF</color>
+	<color name="background">#FFFBFE</color>
+	<color name="on_background">#1C1B1F</color>
+	<color name="surface">#FFFBFE</color>
+	<color name="on_surface">#1C1B1F</color>
 </resources>
