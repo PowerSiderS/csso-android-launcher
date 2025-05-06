@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/circularRevealRelativeLayout2"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/button_gamedir"
+		style="@style/ButtonColor"
+		android:layout_width="match_parent"
+		android:layout_height="39dp"
+		android:layout_marginStart="20dp"
+		android:layout_marginEnd="20dp"
+		android:text="@string/srceng_dir_choice_btn"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent" />
+
+	<com.google.android.material.textfield.TextInputLayout
+		android:id="@+id/textField"
+		android:layout_width="match_parent"
+		android:layout_height="66dp"
+		android:layout_marginStart="50dp"
+		android:layout_marginEnd="5dp"
+		android:layout_marginBottom="20dp"
+		android:hint="@string/srceng_launcher_command_args"
+		app:layout_constraintBottom_toTopOf="@+id/textField2"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent">
+
+		<com.google.android.material.textfield.TextInputEditText
+			android:id="@+id/edit_cmdline"
+			android:layout_width="match_parent"
+			android:layout_height="57dp"
+			android:layout_marginEnd="0dp"
+			android:layout_marginBottom="50dp"
+			android:ems="10"
+			android:inputType="text"
+			android:text="@string/default_commandline_arguments"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent" />
+	</com.google.android.material.textfield.TextInputLayout>
+
+	<com.google.android.material.textfield.TextInputLayout
+		android:id="@+id/textField2"
+		android:layout_width="match_parent"
+		android:layout_height="63dp"
+		android:layout_marginStart="10dp"
+		android:layout_marginEnd="10dp"
+		android:layout_marginBottom="51dp"
+		android:hint="@string/srceng_launcher_game_path"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent">
+
+		<com.google.android.material.textfield.TextInputEditText
+			android:id="@+id/edit_gamepath"
+			android:layout_width="match_parent"
+			android:layout_height="57dp"
+			android:layout_marginStart="0dp"
+			android:layout_marginBottom="44dp"
+			android:ems="10"
+			android:inputType="text"
+			android:text="@string/default_gamedir"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintStart_toStartOf="parent" />
+	</com.google.android.material.textfield.TextInputLayout>
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/button_launch"
+		style="@style/ButtonColor"
+		android:layout_width="180dp"
+		android:layout_height="72dp"
+		android:layout_marginBottom="160dp"
+		android:text="@string/srceng_launcher_launch"
+		android:textColor="@color/on_tertiary"
+		android:textSize="20sp"
+		app:backgroundTint="@color/material_dynamic_secondary50"
+		app:icon="@android:drawable/ic_media_play"
+		app:iconSize="25dp"
+		app:iconTint="@color/on_tertiary"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintHorizontal_bias="0.5"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintVertical_bias="0.5" />
+
+	<TextView
+		android:id="@+id/internal_debug_build_warning"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="20dp"
+		android:text="@string/internal_debug_build_warning"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/button_launch" />
+
+	<com.google.android.material.switchmaterial.SwitchMaterial
+		android:id="@+id/cmdl_switch"
+		android:layout_width="45dp"
+		android:layout_height="37dp"
+		android:layout_marginStart="5dp"
+		android:layout_marginEnd="1dp"
+		android:layout_marginBottom="35dp"
+		app:layout_constraintBottom_toTopOf="@+id/textField2"
+		app:layout_constraintEnd_toStartOf="@+id/textField"
+		app:layout_constraintHorizontal_bias="1.0"
+		app:layout_constraintStart_toStartOf="parent" />
+
+	<Toolbar
+		android:id="@+id/toolbar"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:elevation="4dp"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

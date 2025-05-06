@@ -13,23 +13,26 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.text.method.LinkMovementMethod;
 import android.view.View;
 import android.view.Window;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.color.DynamicColors;
-import androidx.activity.ComponentActivity;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.annotation.NonNull;
 
+import com.google.android.material.color.DynamicColors;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.SwitchCompat;
+import android.widget.Toolbar;
 import me.dmk95.csso.R;
 import me.sanyasho.util.SharedUtil;
 import su.xash.fwgslib.CertCheck;
@@ -95,7 +98,9 @@ public class LauncherActivity extends Activity
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
 			super.setTheme(R.style.Theme_MyApp);
 			DynamicColors.applyToActivitiesIfAvailable(this.getApplication());
-		} else {super.setTheme( R.style.Theme_MyAppFallback );}
+		} else {
+			super.setTheme( R.style.Theme_MyAppFallback );
+		}
 		/*if( CertCheck.dumbAntiMoronCheck( this ) )
 		{
 			Toast.makeText( this, "Buckle the fuck up little doggy", Toast.LENGTH_LONG ).show();
@@ -113,6 +118,10 @@ public class LauncherActivity extends Activity
 
 		Button button = findViewById( R.id.button_launch );
 		button.setOnClickListener( LauncherActivity.this::startSource );
+		SwitchCompat cmdlineSwitch = findViewById(R.id.cmdl_switch);
+		cmdlineSwitch.setChecked(true);
+		Toolbar toolbar = findViewById(R.id.toolbar);
+		setActionBar(toolbar);
 
 		if( CertCheck.IsDebugBuild() )
 		{
@@ -120,8 +129,8 @@ public class LauncherActivity extends Activity
 			debugWarning.setVisibility( View.VISIBLE );
 		}
 
-		Button aboutButton = findViewById( R.id.button_about );
-		aboutButton.setOnClickListener( this::aboutEngine );
+//		Button aboutButton = findViewById( R.id.button_about );
+//		aboutButton.setOnClickListener( this::aboutEngine );
 
 		Button dirButton = findViewById( R.id.button_gamedir );
 		dirButton.setOnClickListener( v ->
@@ -142,8 +151,13 @@ public class LauncherActivity extends Activity
 		{
 			SharedUtil.startBrowser( getApplicationContext(), getString( R.string.csso_download_url ) );
 		} );*/
-
-		cmdArgs.setText( mPref.getString( "argv", getString( R.string.default_commandline_arguments ) ) );
+		cmdlineSwitch.setOnClickListener(v->{
+		if(cmdlineSwitch.isChecked()) {
+			cmdArgs.setEnabled(cmdlineSwitch.isChecked());
+		} else {
+			cmdArgs.setEnabled(cmdlineSwitch.isChecked());
+		} });
+		cmdArgs.setText(mPref.getString("argv", getString(R.string.default_commandline_arguments)));
 		GamePath.setText( mPref.getString( "gamepath", getDefaultDir() + "/srceng" ) );
 
 		// permissions check
@@ -158,7 +172,35 @@ public class LauncherActivity extends Activity
 			upd.execute();
 		}
 	}
+	public boolean onCreateOptionsMenu(Menu menu) {
+		// Inflate the menu; this adds items to the action bar if it is present.
+		getMenuInflater().inflate(R.menu.menu_main, menu);
+		return true;
+	}
 
+	@Override
+	public boolean onOptionsItemSelected(MenuItem item) {
+		// Handle action bar item clicks here. The action bar will
+		// automatically handle clicks on the Home/Up button, so long
+		// as you specify a parent activity in AndroidManifest.xml.
+		int id = item.getItemId();
+		EditText gamePath = findViewById(R.id.edit_gamepath);
+		//noinspection SimplifiableIfStatement
+		if (id == R.id.button_about)
+		{
+			aboutEngine(getCurrentFocus());
+			return true;
+		}
+		else if (id == R.id.button_settings)
+		{
+
+			Intent intent = new Intent(LauncherActivity.this, SettingsActivity.class);
+			startActivity(intent);
+			return true;
+		}
+
+		return super.onOptionsItemSelected(item);
+	}
 	public void aboutEngine( View view )
 	{
 		final Activity a = this;

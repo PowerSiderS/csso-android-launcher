@@ -26,7 +26,17 @@
 		android:label="@string/mod_name"
 		android:requestLegacyExternalStorage="true"
 		android:supportsRtl="false"
-		android:theme="@style/Theme.MyAppFallback">
+		android:theme="@style/Theme.MyAppFallback"
+		>
+		<provider
+			android:name="androidx.core.content.FileProvider"
+			android:authorities="me.dmk95.csso.fileprovider"
+			android:exported="false"
+			android:grantUriPermissions="true">
+			<meta-data
+				android:name="android.support.FILE_PROVIDER_PATHS"
+				android:resource="@xml/file_paths" />
+		</provider>
 		<activity
 
 			android:name="me.nillerusr.LauncherActivity"
@@ -48,7 +58,16 @@
 				<category android:name="android.intent.category.DEFAULT" />
 			</intent-filter>
 		</activity>
-
+		<activity android:name="me.nillerusr.SettingsActivity"
+			android:label="Settings"
+			android:windowSoftInputMode="adjustResize|stateHidden"
+			android:exported="false"
+			>
+			<intent-filter>
+				<action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity>
 		<activity
 			android:name="org.libsdl.app.SDLActivity"
 			android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"

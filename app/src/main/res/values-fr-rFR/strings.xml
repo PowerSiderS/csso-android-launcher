@@ -38,4 +38,8 @@
 		<b><u>Pas d\'utilisation commerciale.</u></b>\n
 		<i>Copyright(c) Valve Corporation. All rights reserved</i>
 	</string>
+    <string name="srceng_settings_title">paramètres</string>
+    <string name="settings_open_dir">TODO: xd</string>
+	<string name="settings_title_fileops">french bros idk french</string>
+	<string name="settings_list_custom">" "</string>
 </resources>

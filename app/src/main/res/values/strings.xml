@@ -41,4 +41,8 @@
 		<b><u>Not for commercial purposes.</u></b>\n
 		<i>Copyright(c) Valve Corporation. All rights reserved</i>
 	</string>
+    <string name="srceng_settings_title">Settings</string>
+	<string name="settings_open_dir">TODO: Open game directory</string>
+	<string name="settings_title_fileops">File operations</string>
+	<string name="settings_list_custom">List custom folder contents</string>
 </resources>

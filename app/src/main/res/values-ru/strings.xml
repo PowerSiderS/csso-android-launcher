@@ -6,7 +6,7 @@
 	<string name="srceng_launcher_about_title">О порте</string>
 	<!-- <string name="srceng_launcher_about_text">Особая благодарность:\nnillerusr, Jusic за порт\nvalve за source engine\n\nНе для коммерческого использования!\nКонтакты: unknownandlost11@gmail.com\n\nДонат: https://boosty.to/nillerusr\nETH: 0x5d0D561146Ed758D266E59B56e85Af0b03ABAF46\nBTC(Bitcoin): bc1qnjq92jj9uqjtafcx2zvnwd48q89hgtd6w8a6na\nXMR(Monero): 48iXvX61MU24m5VGc77rXQYKmoww3dZh6hn7mEwDaLVTfGhyBKq2teoPpeBq6xvqj4itsGh6EzNTzBty6ZDDevApCFNpsJg</string> -->
 	<!-- <string name="srceng_launcher_about_text">Особая благодарность:\nnillerusr, Jusic за порт\nvalve за source engine\n\ndanielmm8888 и старая команда Team Fortress 2 Classic за Team Fortress 2 Classic\nSanyaSho за порт CSSO\ntyabus за различные улучшения и исправления\n\nbvvth556 (https://youtube.com/@bvvth556gaming), Unnamed (https://youtube.com/@twilightbob), Anes за новый конфиг управления\n\nНе для коммерческого использования!\nКонтакты: unknownandlost11@gmail.com\n\nDiscord: https://discord.gg/gXPQknA5Ed\nДонат: https://boosty.to/nillerusr\nETH: 0x5d0D561146Ed758D266E59B56e85Af0b03ABAF46\nBTC(Bitcoin): bc1qnjq92jj9uqjtafcx2zvnwd48q89hgtd6w8a6na\nXMR(Monero): 48iXvX61MU24m5VGc77rXQYKmoww3dZh6hn7mEwDaLVTfGhyBKq2teoPpeBq6xvqj4itsGh6EzNTzBty6ZDDevApCFNpsJg</string> -->
-
+	<string name="srceng_settings_title">Настройки</string>
 	<!--<string name="srceng_get_hl2">Получить\nHalf-Life 2 DM</string>-->
 	<!--<string name="srceng_get_csso">Скачать\nCSSO</string> -->
 	<string name="srceng_launcher_launch">Запустить</string>
@@ -39,4 +39,7 @@
 		<b><u>Не для коммерческого использования.</u></b>\n
 		<i>Copyright(c) Valve Corporation. All rights reserved</i>
 	</string>
+    <string name="settings_open_dir">TODO: Открыть папку игры</string>
+	<string name="settings_title_fileops">Операции с файлами</string>
+	<string name="settings_list_custom">Показать список папки custom</string>
 </resources>
