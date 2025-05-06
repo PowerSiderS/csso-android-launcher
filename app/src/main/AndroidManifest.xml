@@ -26,7 +26,7 @@
 		android:label="@string/mod_name"
 		android:requestLegacyExternalStorage="true"
 		android:supportsRtl="false"
-		android:theme="@style/Theme.MyApp">
+		android:theme="@style/Theme.MyAppFallback">
 		<activity
 
 			android:name="me.nillerusr.LauncherActivity"
