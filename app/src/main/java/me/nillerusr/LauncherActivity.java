@@ -90,7 +90,7 @@ public class LauncherActivity extends Activity
 	public void onCreate( Bundle savedInstanceState )
 	{
 
-		super.onCreate( savedInstanceState );
+        super.onCreate(savedInstanceState);
 		PKG_NAME = getApplication().getPackageName();
 		requestWindowFeature( Window.FEATURE_NO_TITLE );
 

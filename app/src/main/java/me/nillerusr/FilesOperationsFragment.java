@@ -26,6 +26,8 @@ import androidx.core.content.FileProvider;
 import me.nillerusr.SettingsActivity;
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Objects;
@@ -53,7 +55,8 @@ public class FilesOperationsFragment extends PreferenceFragmentCompat implements
             dialog.setContentView( R.layout.activity_directory_choice );
             dialog.setCancelable( true );
             dialog.show();
-
+            body = dialog.findViewById( R.id.bodych );
+		TextView header = dialog.findViewById( R.id.header_txt );
             dialog.findViewById( R.id.button_choice ).setOnClickListener( v -> dialog.cancel() );
 
         } );
@@ -64,18 +67,18 @@ public class FilesOperationsFragment extends PreferenceFragmentCompat implements
         if( event.getAction() == MotionEvent.ACTION_UP )
         {
             TextView btn = v.findViewById( R.id.dirname );
-            if( cur_dir == null )
-                ListDirectory( );
-            else
-                ListDirectory( );
+			if( cur_dir == null )
+				ListDirectory( "" + btn.getText() );
+			else
+				ListDirectory( cur_dir + "/" + btn.getText() );
         }
         return false;
     }
-    public void ListDirectory( )
+    public void ListDirectory( String path )
     {
         TextView header = getActivity().findViewById( R.id.header_txt );
-        File myDirectory = new File( mPref.getString("gamedir", "") );
-
+        File myDirectory = Environment.getExternalStoragePublicDirectory(path);
+        Log.i("path", myDirectory.toString());
         File[] directories = myDirectory.listFiles( File::isDirectory );
 
         if( directories != null && directories.length > 1 )
@@ -87,14 +90,14 @@ public class FilesOperationsFragment extends PreferenceFragmentCompat implements
         if( directories == null )
             return;
 
-        try
-        {
-            cur_dir = myDirectory.getCanonicalPath();
-            header.setText( cur_dir );
-        }
-        catch( IOException e )
-        {
-        }
+//        try
+//        {
+//            cur_dir = myDirectory.getCanonicalPath();
+//            header.setText( cur_dir );
+//        }
+//        catch( IOException e )
+//        {
+//        }
 
         body.removeAllViews();
         View view = ltInflater.inflate( R.layout.directory, body, false );
@@ -112,10 +115,25 @@ public class FilesOperationsFragment extends PreferenceFragmentCompat implements
             view.setOnTouchListener( this );
         }
     }
+    public List< String > getExtStoragePaths()
+	{
+		List< String > list = new ArrayList<>();
+		File fileList[] = new File( "/storage/" ).listFiles();
+		if( fileList == null )
+			return list;
+
+		for( File file : fileList )
+		{
+			if( !file.getAbsolutePath().equalsIgnoreCase( Environment.getExternalStorageDirectory().getAbsolutePath() ) && file.isDirectory() && file.canRead() )
+				list.add( file.getAbsolutePath() );
+		}
+		return list;
+	}
+
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.preferences, rootKey);
-        mPref = getContext().getSharedPreferences("gamepath", Context.MODE_PRIVATE);
+        mPref = getContext().getSharedPreferences( "mod", 0 );
         Preference openGamefolder = findPreference("openfolder");
         assert openGamefolder != null;
         openGamefolder.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
@@ -125,7 +143,7 @@ public class FilesOperationsFragment extends PreferenceFragmentCompat implements
                 File folder = Environment.getExternalStoragePublicDirectory(path.substring(19));
                 Uri uri = FileProvider.getUriForFile(
                         requireContext(),
-                        "me.dmk95.csso" + ".fileprovider", // Должно совпадать с authorities в манифесте
+                        "me.dmk95.csso" + ".fileprovider",
                         folder
                 );
                 Log.i("uri", uri.toString());
@@ -143,10 +161,37 @@ public class FilesOperationsFragment extends PreferenceFragmentCompat implements
         customcontents.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             public boolean onPreferenceClick(@NonNull Preference preference) {
                 openListDialog(getView());
+                cur_dir = mPref.getString("gamepath", "");
+			if( cur_dir == null )
+				ListDirectory( "what" );
+			else
+				ListDirectory( cur_dir.substring(19) + "/csso/custom");
                 return true;
             }
         });
+        
+        List< String > l = getExtStoragePaths();
+		if( l == null || l.isEmpty() )
+		{
+			ListDirectory( LauncherActivity.getDefaultDir() );
+			return;
+		}
 
+		LayoutInflater ltInflater = getLayoutInflater();
+		View view = ltInflater.inflate( R.layout.directory, body, false );
+		TextView txt = view.findViewById( R.id.dirname );
+		txt.setText( LauncherActivity.getDefaultDir() );
+		body.addView( view );
+		view.setOnTouchListener( this );
+
+		for( String dir : l )
+		{
+			view = ltInflater.inflate( R.layout.directory, body, false );
+			txt = view.findViewById( R.id.dirname );
+			txt.setText( dir );
+			body.addView( view );
+			view.setOnTouchListener( this );
+		}
     }
 
 }

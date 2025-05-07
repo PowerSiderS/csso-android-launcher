@@ -1,0 +1,50 @@
+{
+  "allFiles": [
+    {
+      "file": "/data/data/com.itsaky.androidide/files/home/csso-android-launcher/app/src/main/java/me/nillerusr/DirchActivity.java",
+      "selection": {
+        "end": {
+          "column": 0,
+          "index": 0,
+          "line": 0
+        },
+        "start": {
+          "column": 0,
+          "index": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "file": "/data/data/com.itsaky.androidide/files/home/csso-android-launcher/app/src/main/res/xml/file_paths.xml",
+      "selection": {
+        "end": {
+          "column": 20,
+          "index": 87,
+          "line": 1
+        },
+        "start": {
+          "column": 20,
+          "index": 87,
+          "line": 1
+        }
+      }
+    },
+    {
+      "file": "/data/data/com.itsaky.androidide/files/home/csso-android-launcher/app/src/main/java/me/nillerusr/FilesOperationsFragment.java",
+      "selection": {
+        "end": {
+          "column": 75,
+          "index": 5020,
+          "line": 142
+        },
+        "start": {
+          "column": 75,
+          "index": 5020,
+          "line": 142
+        }
+      }
+    }
+  ],
+  "selectedFile": "/data/data/com.itsaky.androidide/files/home/csso-android-launcher/app/src/main/java/me/nillerusr/FilesOperationsFragment.java"
+}
