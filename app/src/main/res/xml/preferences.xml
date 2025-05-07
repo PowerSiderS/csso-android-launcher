@@ -6,10 +6,37 @@
     <Preference
         app:key="openfolder"
         app:title="@string/settings_open_dir"
-        />
+        app:icon="@android:drawable/ic_menu_preferences"/>
     <Preference
         app:key="customcontents"
         app:title="@string/settings_list_custom"
+        app:icon="@android:drawable/ic_menu_search"
         />
-
+    <PreferenceCategory
+        app:title="@string/settings_video_title"
+        app:icon="@android:drawable/ic_menu_report_image"
+        />
+    <EditTextPreference
+        app:key="screenwidth"
+        app:title="@string/settings_video_width"
+        />
+    <EditTextPreference
+        app:key="screenheight"
+        app:title="@string/settings_video_height"
+        />
+    <SwitchPreference
+        app:key="shaderspref"
+        app:title="@string/settings_video_shaders"
+        />
+    <SeekBarPreference
+        app:key="picmip"
+        app:title="@string/settings_video_picmip"
+        app:showSeekBarValue="true"
+        android:max="8"
+        app:icon="@android:drawable/ic_menu_slideshow"
+        />
+<!--    <ListPreference-->
+<!--        app:key="antialiasing"-->
+<!--        app:title="@string/settings_video_aa"-->
+<!--        />-->
 </PreferenceScreen>

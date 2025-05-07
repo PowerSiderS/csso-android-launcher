@@ -42,4 +42,10 @@
     <string name="settings_open_dir">TODO: Открыть папку игры</string>
 	<string name="settings_title_fileops">Операции с файлами</string>
 	<string name="settings_list_custom">Показать список папки custom</string>
+    <string name="settings_video_title">Подробные настройки видео</string>
+	<string name="settings_video_width">Разрешение по горизонтали</string>
+	<string name="settings_video_height">Разрешение по вертикали</string>
+	<string name="settings_video_shaders">Включить доп. шейдеры, такие как phong и.т.д.</string>
+	<string name="settings_video_picmip">Качество текстур (меньше - лучше)</string>
+	<string name="settings_video_aa">Включить сглаживание (antialias)</string>
 </resources>

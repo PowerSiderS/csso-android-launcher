@@ -35,19 +35,4 @@ public class SettingsActivity extends AppCompatActivity {
                 .replace(android.R.id.content, new FilesOperationsFragment())
                 .commit();
     }
-
-    public void openListDialog(View view) {
-        final AppCompatActivity a = this;
-        this.runOnUiThread(
-                () -> {
-                    final Dialog dialog = new Dialog(a);
-                    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE); // hide the dialog title
-                    dialog.setContentView(R.layout.activity_directory_choice);
-                    dialog.setCancelable(true);
-                    dialog.show();
-
-                    dialog.findViewById(R.id.button_choice)
-                            .setOnClickListener(v -> dialog.cancel());
-                });
-    }
 }

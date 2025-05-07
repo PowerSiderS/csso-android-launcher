@@ -45,4 +45,10 @@
 	<string name="settings_open_dir">TODO: Open game directory</string>
 	<string name="settings_title_fileops">File operations</string>
 	<string name="settings_list_custom">List custom folder contents</string>
+	<string name="settings_video_title">Video configuratuion</string>
+	<string name="settings_video_width">Resolution width</string>
+	<string name="settings_video_height">Resolution height</string>
+	<string name="settings_video_shaders">Enable advanced shaders, like phong, etc</string>
+	<string name="settings_video_picmip">Textures quality (lower - better)</string>
+	<string name="settings_video_aa">Enable AntiAliasing</string>
 </resources>

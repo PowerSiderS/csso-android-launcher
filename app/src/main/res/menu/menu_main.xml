@@ -5,8 +5,9 @@
         android:title="@string/srceng_launcher_about_title"
         android:icon="@android:drawable/ic_dialog_info"
         app:showAsAction="ifRoom"/>
-    <item android:id="@+id/button_settings"
+    <item
+        android:id="@+id/button_settings"
         android:title="@string/srceng_settings_title"
-        android:icon="@android:drawable/ic_menu_preferences"
-        app:showAsAction="ifRoom"/>
+        app:icon="@drawable/baseline_settings_24"
+        app:showAsAction="ifRoom" />
 </menu>

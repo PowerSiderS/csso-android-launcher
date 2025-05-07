@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:title="@string/srceng_launcher_about_title">
+
+    <PreferenceCategory android:title="@string/srceng_launcher_about_title">
+        <Preference
+            app:key=""
+            app:title="Commit"
+            app:summary="@string/current_commit"
+            />
+        <Preference
+            app:key="ver"
+            app:title="Version"
+            app:summary="@string/csso_version"
+            />
+        <Preference
+            app:key="copyright"
+            app:title="@string/about_copyright"
+            />
+    </PreferenceCategory>
+</PreferenceScreen>
