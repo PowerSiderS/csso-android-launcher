@@ -26,7 +26,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
-import me.dmk95.csso.R;
+import me.powersiders.csso.R;
 import me.sanyasho.util.SharedUtil;
 import su.xash.fwgslib.CertCheck;
 

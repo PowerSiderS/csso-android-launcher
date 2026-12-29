@@ -12,7 +12,7 @@ import android.util.Log;
 
 import me.nillerusr.ExtractAssets;
 import me.nillerusr.LauncherActivity;
-import me.dmk95.csso.R;
+import me.powersiders.csso.R;
 
 public class ValveActivity2
 {

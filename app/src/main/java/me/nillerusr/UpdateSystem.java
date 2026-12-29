@@ -13,7 +13,7 @@ import android.content.Intent;
 import android.os.AsyncTask;
 import android.util.Log;
 
-import me.dmk95.csso.R;
+import me.powersiders.csso.R;
 
 public class UpdateSystem extends AsyncTask< String, Integer, String >
 {

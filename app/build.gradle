@@ -11,7 +11,7 @@ android {
 		disable 'ExpiredTargetSdkVersion'
 	}
 
-	namespace 'me.dmk95.csso'
+	namespace 'me.powersiders.csso'
 	compileSdk 29
 
 	packagingOptions {
@@ -23,12 +23,12 @@ android {
 	project.ext.set("archivesBaseName", "csso")
 
 	defaultConfig {
-		applicationId "me.dmk95"
+		applicationId "me.powersiders"
 		applicationIdSuffix "csso"
 		minSdk 24
 		targetSdk 29
 		versionCode getBuildNum()
-		versionName "1.0"
+		versionName "0.6 Edition"
 	}
 
 	sourceSets {

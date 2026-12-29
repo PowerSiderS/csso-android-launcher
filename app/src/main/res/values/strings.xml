@@ -20,7 +20,7 @@
 	<string name="csso_bad_device">Sorry, your device is too bad for this game.\nYou can\'t run CSSO.</string>
 
 	<string name="about_links" translatable="false">
-		• <a href="https://t.me/csgomodcss">Telegram (CSSO Port)</a>\n
+		• <a href="https://t.me/powersiders">Join Our Telegram Channel</a>\n
 	</string>
 	<string name="about_authors">
 		<b>Source Engine Android port made by:</b>\n
@@ -29,7 +29,9 @@
 		<b>CS:Source Offensive made by:</b>\n
 		• PiMoNFeeD\n
 		<b>CS:Source Offensive android port made by:</b>\n
-		• ndke, den4iklovelinux, cherrybtw\n
+		• ndke (A.K.A: NVMe), den4iklovelinux, cherrybtw\n
+		<b>CS:SO 0.6 Edition made by:</b>\n
+		• PowerSiderS.X DARK (KiLiDARK) [HiKiTUBE]\n
 	</string>
 	<string name="about_copyright">
 		<b><u>Not for commercial purposes.</u></b>\n
