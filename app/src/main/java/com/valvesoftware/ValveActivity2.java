@@ -14,7 +14,7 @@ import me.nillerusr.ExtractAssets;
 import me.nillerusr.LauncherActivity;
 import me.dmk95.csso.R;
 
-public class ValveActivity2 // not activity, i am lazy to change native methods
+public class ValveActivity2
 {
 	public static SharedPreferences mPref;
 

@@ -7,9 +7,6 @@ build.gradle			text eol=lf
 gradle-wrapper.properties	text eol=lf
 gradle-wrapper.jar		binary
 
-# eclipse code formatter
-sanyasho.xml			text eol=lf
-
 # android stuff
 proguard-rules.pro		text eol=lf
 *.res				text eol=lf
@@ -20,7 +17,7 @@ AndroidManifest.xml		text eol=lf
 
 # git stuff
 .gitignore			text eol=lf
-.gitattributes			test eol=lf
+.gitattributes			text eol=lf
 
 # scripts
 *.sh				text eol=lf

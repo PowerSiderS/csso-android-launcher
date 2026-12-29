@@ -1,3 +1,4 @@
+#!/bin/bash
 # csso-android-launcher
 # Copyright (C) 2024  SanyaSho
 #
@@ -14,10 +15,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#!/bin/bash
-
-if [ -e "../app/src/main/extras_dir.vpk" ]; then
-	rm ../app/src/main/extras_dir.vpk
+if [ -e "../app/src/main/assets/extras_dir.vpk" ]; then
+	rm ../app/src/main/assets/extras_dir.vpk
 fi
 
 if ! command -v vpk &> /dev/null; then
@@ -33,6 +32,5 @@ export VPKSHA=$(sha1sum ../app/src/main/assets/extras_dir.vpk | cut -d ' ' -f 1)
 
 echo "VPK sha1sum =" $VPKSHA
 
-# aftomathicc
 git checkout ../app/src/main/res/values/vpk.xml
 sed -i "s|GET_VPK_CHECKSUM_AND_REPLACE_ME|$VPKSHA|" ../app/src/main/res/values/vpk.xml

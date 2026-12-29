@@ -1,3 +1,4 @@
+#!/bin/bash
 # csso-android-launcher
 # Copyright (C) 2024  SanyaSho
 #
@@ -14,7 +15,6 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#!/bin/bash
 echo "Generating Android SDK"
 
 if [ -e "android-sdk" ]; then
@@ -23,15 +23,14 @@ fi
 
 SDKTOOLS=""
 
-# check Java version
 if [[ $( java -version 2>&1 ) == *"1.8.0"* ]]; then
 	echo "Using old sdk-tools without Java 11+ support"
 	SDKTOOLS="https://dl.google.com/android/repository/sdk-tools-linux-4333796.zip"
 	SDKMANAGER="tools/bin/sdkmanager"
-else # -version argument is removed
+else
 	echo "Using modern commandlinetools with Java 11+ support"
 	SDKTOOLS="https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip"
-	SDKMANAGER="cmdline-tools/bin/sdkmanager --sdk_root=android-sdk" # /shrug
+	SDKMANAGER="cmdline-tools/bin/sdkmanager --sdk_root=android-sdk"
 fi
 
 mkdir android-sdk || exit 1
